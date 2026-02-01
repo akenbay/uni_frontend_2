@@ -15,7 +15,8 @@ export interface UserResponse {
 }
 
 export interface AuthResponse {
-  access_token: string;
+  access_token?: string;
+  token?: string; // Server returns "token"
   user: UserResponse;
 }
 

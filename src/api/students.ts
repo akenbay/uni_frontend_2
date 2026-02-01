@@ -4,7 +4,7 @@ import type { Student, CreateStudentDto, UpdateStudentDto } from "./types";
 export const studentsApi = {
   getAll: () => apiClient.get<Student[]>("/students"),
 
-  getById: (id: number) => apiClient.get<Student>(`/students/${id}`),
+  getById: (id: number) => apiClient.get<Student>(`/student/${id}`),
 
   create: (data: CreateStudentDto) =>
     apiClient.post<Student>("/students", data),

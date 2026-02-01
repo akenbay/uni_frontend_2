@@ -43,7 +43,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
     setUser(userData);
     localStorage.setItem("user", JSON.stringify(userData));
-    localStorage.setItem("token", response.access_token);
+    localStorage.setItem("token", response.access_token ?? response.token ?? "");
   };
 
   const register = async (email: string, password: string) => {
@@ -54,7 +54,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
     setUser(userData);
     localStorage.setItem("user", JSON.stringify(userData));
-    localStorage.setItem("token", response.access_token);
+    localStorage.setItem("token", response.access_token ?? response.token ?? "");
   };
 
   const logout = () => {

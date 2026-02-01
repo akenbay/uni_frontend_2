@@ -6,18 +6,18 @@ import type {
 } from "./types";
 
 export const schedulesApi = {
-  getAll: () => apiClient.get<GroupSchedule[]>("/group-schedules"),
+  getAll: () => apiClient.get<GroupSchedule[]>("/all_class_schedule"),
 
-  getById: (id: number) => apiClient.get<GroupSchedule>(`/group-schedules/${id}`),
+  getById: (id: number) => apiClient.get<GroupSchedule>(`/schedule/group/${id}`),
 
   getByGroupName: (groupName: string) =>
-    apiClient.get<GroupSchedule>(`/group-schedules/group/${encodeURIComponent(groupName)}`),
+    apiClient.get<GroupSchedule>(`/schedule/group/${encodeURIComponent(groupName)}`),
 
   create: (data: CreateGroupScheduleDto) =>
-    apiClient.post<GroupSchedule>("/group-schedules", data),
+    apiClient.post<GroupSchedule>("/schedule", data),
 
   update: (id: number, data: UpdateGroupScheduleDto) =>
-    apiClient.patch<GroupSchedule>(`/group-schedules/${id}`, data),
+    apiClient.patch<GroupSchedule>(`/schedule/${id}`, data),
 
-  delete: (id: number) => apiClient.delete<void>(`/group-schedules/${id}`),
+  delete: (id: number) => apiClient.delete<void>(`/schedule/${id}`),
 };
